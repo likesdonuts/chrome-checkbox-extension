@@ -39,3 +39,17 @@ document.getElementById('uncheckAll').addEventListener('click', async () => {
   }, [false]);
   setStatus(count !== undefined ? `Unchecked ${count} checkbox(es).` : 'Done.');
 });
+
+document.getElementById('checkFirst100').addEventListener('click', async () => {
+  setStatus('Working…');
+  const count = await runOnPage(() => {
+    const boxes = Array.from(document.querySelectorAll('input[type="checkbox"]')).slice(0, 100);
+    boxes.forEach((cb) => {
+      if (!cb.checked) {
+        cb.click();
+      }
+    });
+    return boxes.length;
+  }, []);
+  setStatus(count !== undefined ? `Checked first ${count} checkbox(es).` : 'Done.');
+});
